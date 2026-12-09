@@ -21,7 +21,7 @@ struct HttpSource : Modules::In::IFilePuller {
   void wget(const char *url, std::function<void(SpanC)> callback) override {
     struct HttpContext {
       HttpContext(bool &exiting)
-          : exiting(exiting) {}
+          : exiting(exiting) { }
 
       static size_t curlCallback(void *stream, size_t size, size_t nmemb, void *ptr) {
         auto pThis = (HttpContext *)ptr;

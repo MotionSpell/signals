@@ -8,8 +8,8 @@ namespace Modules {
 
 struct RawBuffer : IBuffer {
   RawBuffer(size_t size)
-      : memoryBlock(size) {}
-  virtual ~RawBuffer() {}
+      : memoryBlock(size) { }
+  virtual ~RawBuffer() { }
 
   Span data() { return Span{memoryBlock.data(), memoryBlock.size()}; }
 

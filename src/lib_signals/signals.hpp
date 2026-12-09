@@ -44,7 +44,7 @@ class Signal : public ISignal<Arg> {
 
   Signal()
       : defaultExecutor(new ExecutorSync())
-      , executor(*defaultExecutor.get()) {}
+      , executor(*defaultExecutor.get()) { }
 
   private:
   Signal(const Signal &) = delete;

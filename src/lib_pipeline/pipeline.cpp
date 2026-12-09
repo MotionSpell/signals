@@ -55,7 +55,7 @@ Pipeline::Pipeline(LogSink *log, bool isLowLatency, Threading threading)
     , graph(new Graph)
     , m_log(log ? log : g_Log)
     , allocatorNumBlocks(isLowLatency ? ALLOC_NUM_BLOCKS_LOW_LATENCY : Modules::ALLOC_NUM_BLOCKS_DEFAULT)
-    , threading(threading) {}
+    , threading(threading) { }
 
 Pipeline::~Pipeline() {
   m_log->log(Info, "Pipeline: destroy");

@@ -62,7 +62,7 @@ class LibavMuxHLSTS : public ModuleDynI {
       schedule({(int64_t)m_utcStartTime->query() + lastSegDTS, meta, segIdx});
     }
 
-    while(post()) {}
+    while(post()) { }
   }
 
   void process() override {

@@ -30,11 +30,11 @@ struct MetadataHwContext {
 };
 
 struct MetadataRawVideoHw : MetadataRawVideo, MetadataHwContext {
-  MetadataRawVideoHw() {}
+  MetadataRawVideoHw() { }
 };
 
 struct MetadataPktVideoHw : MetadataPktVideo, MetadataHwContext {
-  MetadataPktVideoHw() {}
+  MetadataPktVideoHw() { }
 };
 
 const char *avCodecIdToSignalsId(int avCodecId);

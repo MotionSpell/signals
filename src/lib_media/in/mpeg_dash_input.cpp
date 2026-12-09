@@ -89,7 +89,7 @@ struct MPEG_DASH_Input::Stream {
       , rep(rep)
       , segmentDuration(segmentDuration)
       , source(std::move(source))
-      , executor(new BinaryExecutor(eptr)) {}
+      , executor(new BinaryExecutor(eptr)) { }
 
   OutputDefault *out;
   Representation const *rep;
@@ -169,7 +169,7 @@ MPEG_DASH_Input::MPEG_DASH_Input(KHost *host, IFilePullerFactory *filePullerFact
   }
 }
 
-MPEG_DASH_Input::~MPEG_DASH_Input() {}
+MPEG_DASH_Input::~MPEG_DASH_Input() { }
 
 void MPEG_DASH_Input::processStream(Stream *stream) {
   // evaluate once at start as it may be modified from another thread

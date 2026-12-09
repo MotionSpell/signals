@@ -29,7 +29,7 @@ class Scheduler : public IScheduler {
     Task(Id id_, const TaskFunc &&task2, Fraction time)
         : id(id_)
         , task(std::move(task2))
-        , time(time) {}
+        , time(time) { }
     Id id;
     TaskFunc task;
     Fraction time;

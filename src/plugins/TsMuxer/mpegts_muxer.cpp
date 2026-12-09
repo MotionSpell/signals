@@ -76,10 +76,10 @@ class TsMuxer : public ModuleDynI {
       m_streams[id].fifo.push_back(createPesPacket(streamId, data));
     }
 
-    while(mux()) {}
+    while(mux()) { }
   }
 
-  void flush() override {}
+  void flush() override { }
 
   private:
   KHost *const m_host;

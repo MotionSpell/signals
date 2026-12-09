@@ -114,7 +114,7 @@ static HMODULE loadDll(const char *name) {
 
 struct DynLibWin : DynLib {
   DynLibWin(const char *name)
-      : hmodule(loadDll(name)) {}
+      : hmodule(loadDll(name)) { }
 
   ~DynLibWin() {
     // Don't unload the library, as some library-allocated polymorphic

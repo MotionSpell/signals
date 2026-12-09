@@ -13,11 +13,11 @@ struct span {
   template<size_t N>
   span(T (&tab)[N])
       : ptr(tab)
-      , len(N) {}
+      , len(N) { }
 
   span(T *ptr_, size_t len_)
       : ptr(ptr_)
-      , len(len_) {}
+      , len(len_) { }
 
   void operator+=(size_t n) {
     ptr += n;

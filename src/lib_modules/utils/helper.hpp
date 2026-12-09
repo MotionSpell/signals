@@ -44,7 +44,7 @@ void ConnectOutput(IOutput *o, std::function<void(Data)> f);
 class OutputDefault : public Output {
   public:
   OutputDefault(size_t allocatorMaxSize)
-      : allocator(createMemoryAllocator(allocatorMaxSize)) {}
+      : allocator(createMemoryAllocator(allocatorMaxSize)) { }
   template<typename OtherDataType, typename... Args>
   std::shared_ptr<OtherDataType> allocData(Args &&...args) {
     return alloc<OtherDataType>(allocator, std::forward<Args>(args)...);
@@ -89,7 +89,7 @@ struct ModuleDefault : public OutputCap, public InstanceType {
   template<typename... Args>
   ModuleDefault(size_t allocatorSize, Args &&...args)
       : OutputCap(allocatorSize)
-      , InstanceType(std::forward<Args>(args)...) {}
+      , InstanceType(std::forward<Args>(args)...) { }
 };
 
 template<typename InstanceType, typename... Args>
@@ -106,7 +106,7 @@ std::unique_ptr<InstanceType> createModule(Args &&...args) {
 class ModuleS : public Module {
   public:
   ModuleS()
-      : input(Module::addInput()) {}
+      : input(Module::addInput()) { }
   virtual void processOne(Data data) = 0;
   void process() override {
     Data data;
@@ -115,7 +115,7 @@ class ModuleS : public Module {
   }
 
   // prevent derivatives from trying to add inputs
-  void addInput(int) {}
+  void addInput(int) { }
 
   protected:
   KInput *const input;
@@ -123,7 +123,7 @@ class ModuleS : public Module {
 
 struct NullHostType : KHost {
   void log(int, char const *) override;
-  void activate(bool) override {};
+  void activate(bool) override { };
 };
 
 static NullHostType NullHost;

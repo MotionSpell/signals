@@ -16,22 +16,22 @@ namespace Modules {
 // TODO: Raw should be picture and Pcm and return the same fields as MetadataPkt
 struct MetadataRawVideo : IMetadata {
   MetadataRawVideo()
-      : IMetadata(VIDEO_RAW) {}
+      : IMetadata(VIDEO_RAW) { }
 };
 
 struct MetadataRawAudio : IMetadata {
   MetadataRawAudio()
-      : IMetadata(AUDIO_RAW) {}
+      : IMetadata(AUDIO_RAW) { }
 };
 
 struct MetadataRawSubtitle : IMetadata {
   MetadataRawSubtitle()
-      : IMetadata(SUBTITLE_RAW) {}
+      : IMetadata(SUBTITLE_RAW) { }
 };
 
 struct MetadataPkt : public IMetadata {
   MetadataPkt(StreamType type)
-      : IMetadata(type) {}
+      : IMetadata(type) { }
   std::string codec; // do not replace this with an enum!
   std::vector<uint8_t> codecSpecificInfo;
   int64_t bitrate = -1; // -1 if not available
@@ -42,7 +42,7 @@ struct MetadataPkt : public IMetadata {
 
 struct MetadataPktVideo : MetadataPkt {
   MetadataPktVideo()
-      : MetadataPkt(VIDEO_PKT) {}
+      : MetadataPkt(VIDEO_PKT) { }
   PixelFormat pixelFormat;
   Fraction sampleAspectRatio;
   Resolution resolution;
@@ -51,7 +51,7 @@ struct MetadataPktVideo : MetadataPkt {
 
 struct MetadataPktAudio : MetadataPkt {
   MetadataPktAudio()
-      : MetadataPkt(AUDIO_PKT) {}
+      : MetadataPkt(AUDIO_PKT) { }
   uint32_t numChannels;
   uint32_t sampleRate;
   uint8_t bitsPerSample;
@@ -63,7 +63,7 @@ struct MetadataPktAudio : MetadataPkt {
 
 struct MetadataPktSubtitle : MetadataPkt {
   MetadataPktSubtitle()
-      : MetadataPkt(SUBTITLE_PKT) {}
+      : MetadataPkt(SUBTITLE_PKT) { }
 };
 
 inline PcmFormat toPcmFormat(std::shared_ptr<const MetadataPktAudio> meta) {

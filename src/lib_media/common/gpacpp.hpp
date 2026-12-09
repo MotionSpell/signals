@@ -82,7 +82,7 @@ class IsoFile {
   }
 
   IsoFile(GF_ISOFile *movie)
-      : movie_(movie) {}
+      : movie_(movie) { }
 
   ~IsoFile() { gf_isom_close(movie_); }
 

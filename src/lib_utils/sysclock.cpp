@@ -9,7 +9,7 @@ using namespace std::chrono;
 
 SystemClock::SystemClock(double speed)
     : timeStart(high_resolution_clock::now())
-    , speed(speed) {}
+    , speed(speed) { }
 
 Fraction SystemClock::now() const {
   auto const timeNow = high_resolution_clock::now();

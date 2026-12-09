@@ -29,7 +29,7 @@ struct PsiStream : Stream {
   PsiStream(int pid_, KHost *host, Listener *listener_)
       : Stream(pid_, host)
       , m_host(host)
-      , listener(listener_) {}
+      , listener(listener_) { }
 
   void push(SpanC data, bool pusi) override {
     BitReader r = {data};
@@ -127,7 +127,7 @@ struct PsiStream : Stream {
     /*auto const crc32 = r.u(crcSize * 8);*/
   }
 
-  void flush() override {}
+  void flush() override { }
 
   bool reset() override { return false; }
 

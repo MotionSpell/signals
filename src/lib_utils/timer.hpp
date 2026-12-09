@@ -7,7 +7,7 @@
 // A scheduler with only one memorized task.
 // Calling scheduleIn cancels a potential pending task.
 struct ITimer {
-  virtual ~ITimer() {}
+  virtual ~ITimer() { }
   virtual void scheduleIn(std::function<void()> &&task, Fraction delay) = 0;
 };
 

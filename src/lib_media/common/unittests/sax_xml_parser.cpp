@@ -89,7 +89,7 @@ static const char xmlTestDataContent[] = R"(
 
 unittest("SAX XML parser: get element contents") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, std::map<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, std::map<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
 
   saxParse(xmlTestDataContent, onNodeStart, onNodeEnd);
@@ -105,8 +105,8 @@ static const char invalidXmlTestData[] = R"(
 )";
 
 unittest("SAX XML parser: invalid") {
-  auto onNodeStart = [&](std::string, std::map<std::string, std::string> &) {};
-  auto onNodeEnd = [&](std::string, std::string) {};
+  auto onNodeStart = [&](std::string, std::map<std::string, std::string> &) { };
+  auto onNodeEnd = [&](std::string, std::string) { };
 
   ASSERT_THROWN(saxParse(invalidXmlTestData, onNodeStart, onNodeEnd));
 }

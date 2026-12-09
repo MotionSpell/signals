@@ -89,7 +89,7 @@ static const char xmlTestDataContent[] = R"(
 
 unittest("SAX XML parser: get element contents") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
 
   saxParse(xmlTestDataContent, onNodeStart, onNodeEnd);
@@ -97,8 +97,8 @@ unittest("SAX XML parser: get element contents") {
 }
 
 unittest("SAX XML parser: invalid cases ") {
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
-  auto onNodeEnd = [&](std::string, std::string) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
+  auto onNodeEnd = [&](std::string, std::string) { };
 
   const char invalidXmlTestData[] = R"(
 <?xml version="1.0" encoding="utf-8"?>
@@ -112,8 +112,8 @@ unittest("SAX XML parser: invalid cases ") {
 }
 
 unittest("SAX XML parser: invalid (premature end of file)") {
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
-  auto onNodeEnd = [&](std::string, std::string) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
+  auto onNodeEnd = [&](std::string, std::string) { };
 
   char invalidXmlTestData1[] = R"(<Hello)";
   ASSERT_THROWN(saxParse(invalidXmlTestData1, onNodeStart, onNodeEnd));
@@ -128,7 +128,7 @@ unittest("SAX XML parser: invalid (premature end of file)") {
 
 unittest("SAX XML parser: invalid </br> in middle of text") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
   char invalidXmlTestData[] = R"(<T>tt<br/>uu</T>)"; // corner case of the parser
   saxParse(invalidXmlTestData, onNodeStart, onNodeEnd);
@@ -137,7 +137,7 @@ unittest("SAX XML parser: invalid </br> in middle of text") {
 
 unittest("SAX XML parser: escape") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
   char invalidXmlTestData[] = R"(<T>&amp;</T>)";
   saxParse(invalidXmlTestData, onNodeStart, onNodeEnd);
@@ -146,7 +146,7 @@ unittest("SAX XML parser: escape") {
 
 unittest("SAX XML parser: escape truncated") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
   char invalidXmlTestData[] = R"(<T>&amp</T>)"; // corner case of the parser
   saxParse(invalidXmlTestData, onNodeStart, onNodeEnd);
@@ -155,7 +155,7 @@ unittest("SAX XML parser: escape truncated") {
 
 unittest("SAX XML parser: escape truncated") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
   char invalidXmlTestData[] = R"(<T>&&amp&amp;</T>)"; // corner case of the parser
   saxParse(invalidXmlTestData, onNodeStart, onNodeEnd);
@@ -164,7 +164,7 @@ unittest("SAX XML parser: escape truncated") {
 
 unittest("SAX XML parser: escape coverage") {
   std::vector<std::string> contents;
-  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) {};
+  auto onNodeStart = [&](std::string, SmallMap<std::string, std::string> &) { };
   auto onNodeEnd = [&](std::string, std::string content) { contents.push_back(content); };
   char invalidXmlTestData[] = R"(<T>&amp;&lt;&gt;&apos;&quot;</T>)"; // corner case of the parser
   saxParse(invalidXmlTestData, onNodeStart, onNodeEnd);

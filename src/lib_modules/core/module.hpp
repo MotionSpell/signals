@@ -107,7 +107,7 @@ struct IModule : IProcessor, virtual IOutputCap {
   virtual int getNumOutputs() const = 0;
   virtual IOutput *getOutput(int i) = 0;
 
-  virtual void flush() {}
+  virtual void flush() { }
 };
 
 }

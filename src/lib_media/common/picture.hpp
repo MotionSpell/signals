@@ -15,7 +15,7 @@ struct PictureFormat {
   PictureFormat() = default;
   PictureFormat(Resolution res, PixelFormat format)
       : res(res)
-      , format(format) {}
+      , format(format) { }
   bool operator==(PictureFormat const &other) const { return res == other.res && format == other.format; }
   bool operator!=(PictureFormat const &other) const { return !(*this == other); }
 

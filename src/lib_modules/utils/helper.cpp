@@ -15,7 +15,7 @@ KInput *Module::addInput() {
 }
 
 MetadataCap::MetadataCap(Metadata metadata)
-    : m_metadata(metadata) {}
+    : m_metadata(metadata) { }
 
 void MetadataCap::setMetadata(Metadata metadata) {
   if(metadata == m_metadata)

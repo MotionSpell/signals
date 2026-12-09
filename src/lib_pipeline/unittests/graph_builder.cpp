@@ -22,7 +22,7 @@ struct Dummy : public Module {
     if(oneMoreOutput)
       addOutput();
   }
-  void process() override {}
+  void process() override { }
 
   static IModule *create(KHost *host, void *va) {
     auto type = (StreamType)(uintptr_t)va;

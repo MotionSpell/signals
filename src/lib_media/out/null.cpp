@@ -7,6 +7,6 @@ Null::Null(KHost *host)
   (void)m_host;
 }
 
-void Null::processOne(Data) {}
+void Null::processOne(Data) { }
 
 }}

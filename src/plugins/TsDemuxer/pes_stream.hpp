@@ -66,7 +66,7 @@ struct PesStream : Stream {
     MyVector(int reservedSize) { m_vector.resize(reservedSize); }
     MyVector(MyVector &&src)
         : m_vector(std::move(src.m_vector))
-        , m_size(std::exchange(src.m_size, 0)) {}
+        , m_size(std::exchange(src.m_size, 0)) { }
     size_t size() const { return m_size; }
     bool empty() const { return m_size == 0; }
     void insert(uint8_t const *const ptr, size_t len) {

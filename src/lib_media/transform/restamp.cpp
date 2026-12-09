@@ -18,7 +18,7 @@ Restamp::Restamp(KHost *host, Mode mode, int64_t offsetIn180k)
   output = addOutput();
 }
 
-Restamp::~Restamp() {}
+Restamp::~Restamp() { }
 
 int64_t Restamp::restamp(int64_t time) {
   switch(mode) {

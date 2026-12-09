@@ -5,7 +5,7 @@
 namespace Signals {
 
 struct IExecutor {
-  virtual ~IExecutor() {}
+  virtual ~IExecutor() { }
   virtual void call(const std::function<void()> &fn) = 0;
 };
 

@@ -14,7 +14,7 @@ struct Apple_HLS::HLSQuality : public Quality {
     std::string path;
     uint64_t startTimeInMs;
   };
-  HLSQuality() {}
+  HLSQuality() { }
   std::stringstream playlistVariant;
   std::vector<Segment> segments;
 };

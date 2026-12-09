@@ -72,7 +72,7 @@ struct Rectifier : ModuleDynI {
       , framePeriod(frameRate.inverse())
       , analyzeWindowInFrames(frameRate * masterInputLifetime / 2)
       , clock(clock_)
-      , scheduler(scheduler_) {}
+      , scheduler(scheduler_) { }
 
   ~Rectifier() {
     std::unique_lock<std::mutex> lock(mutex);

@@ -59,7 +59,7 @@ struct Restamper : Module {
     dataOut->set(PresentationTime{restampedTime});
     try {
       dataOut->set(DecodingTime{dataIn->get<DecodingTime>().time - startTime + shift});
-    } catch(...) {}
+    } catch(...) { }
 
     outputs[idx]->post(dataOut);
   }
@@ -92,7 +92,7 @@ struct LocalFileSystem : In::IFilePuller {
 
     callback({buf.data(), buf.size()});
   }
-  void askToExit() override {}
+  void askToExit() override { }
 };
 
 bool startsWith(std::string s, std::string prefix) { return s.substr(0, prefix.size()) == prefix; }

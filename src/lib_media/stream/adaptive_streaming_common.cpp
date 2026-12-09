@@ -59,7 +59,7 @@ bool AdaptiveStreamingCommon::moveFile(const std::string &src, const std::string
     try {
       ::moveFile(src, dst);
       break;
-    } catch(...) {}
+    } catch(...) { }
 
     std::this_thread::sleep_for(10ms);
   }

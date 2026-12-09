@@ -22,7 +22,7 @@ class FilterInput : public IInput {
       , m_host(host)
       , executor(executor)
       , statsCumulated(statsRegistry->getNewEntry((moduleName + ".cumulated").c_str()))
-      , statsPending(statsRegistry->getNewEntry((moduleName + ".pending").c_str())) {}
+      , statsPending(statsRegistry->getNewEntry((moduleName + ".pending").c_str())) { }
 
   void push(Data data) override {
     queue.push(data);

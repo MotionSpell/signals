@@ -49,14 +49,14 @@ class PcmFormat {
       , numChannels(numChannels)
       , layout(layout)
       , sampleFormat(sampleFormat)
-      , numPlanes((structa == Planar) ? numChannels : 1) {}
+      , numPlanes((structa == Planar) ? numChannels : 1) { }
 
   PcmFormat(int sampleRate, AudioLayout layout, AudioSampleFormat sampleFormat, AudioStruct structa)
       : sampleRate(sampleRate)
       , numChannels(getNumChannelsFromLayout(layout))
       , layout(layout)
       , sampleFormat(sampleFormat)
-      , numPlanes((structa == Planar) ? numChannels : 1) {}
+      , numPlanes((structa == Planar) ? numChannels : 1) { }
 
   bool operator!=(const PcmFormat &other) const { return !(*this == other); }
 

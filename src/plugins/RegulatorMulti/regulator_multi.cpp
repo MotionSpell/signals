@@ -38,7 +38,7 @@ struct RegulatorMulti : public ModuleDynI {
       : m_host(host)
       , clock(rmCfg.clock)
       , maxMediaTimeDelay(timescaleToClock(rmCfg.maxMediaTimeDelayInMs, 1000))
-      , maxClockTimeDelay(timescaleToClock(rmCfg.maxMediaTimeDelayInMs + rmCfg.maxClockTimeDelayInMs, 1000)) {}
+      , maxClockTimeDelay(timescaleToClock(rmCfg.maxMediaTimeDelayInMs + rmCfg.maxClockTimeDelayInMs, 1000)) { }
 
   void flush() override {
     dispatch([](Rec const &) { return true; });

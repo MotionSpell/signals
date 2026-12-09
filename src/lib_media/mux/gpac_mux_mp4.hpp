@@ -22,7 +22,7 @@ class GPACMuxMP4 : public ModuleS {
   virtual void declareStreamVideo(const MetadataPktVideo *metadata);
   virtual void declareStreamAudio(const MetadataPktAudio *metadata);
   virtual void declareStreamSubtitle(const MetadataPktSubtitle *metadata);
-  virtual void startSegmentPostAction() {}
+  virtual void startSegmentPostAction() { }
   uint32_t trackId = 0;
   std::string codec4CC;
   std::string lang;

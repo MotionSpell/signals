@@ -10,7 +10,7 @@ namespace Signals {
 class ExecutorThread : public IExecutor {
   public:
   ExecutorThread(const std::string &name)
-      : m_threadPool(name, 1) {}
+      : m_threadPool(name, 1) { }
 
   void call(const std::function<void()> &fn) override { m_threadPool.submit(fn); }
 

@@ -62,7 +62,7 @@ class GPACDemuxMP4Full : public ModuleS {
 
     updateData();
 
-    while(processSample()) {}
+    while(processSample()) { }
   }
 
   private:

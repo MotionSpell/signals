@@ -95,7 +95,7 @@ struct SDLVideo : ModuleS {
 
     SDL_EventState(SDL_KEYUP, SDL_IGNORE); // ignore key up events, they don't even get filtered
 
-    while(processEvents()) {}
+    while(processEvents()) { }
 
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);

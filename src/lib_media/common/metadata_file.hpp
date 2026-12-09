@@ -10,7 +10,7 @@ namespace Modules {
 
 struct MetadataFile : IMetadata {
   MetadataFile(StreamType type_)
-      : IMetadata(type_) {}
+      : IMetadata(type_) { }
 
   MetadataFile(const MetadataFile &other)
       : IMetadata(other.type) {

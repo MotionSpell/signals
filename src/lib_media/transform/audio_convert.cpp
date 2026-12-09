@@ -147,7 +147,7 @@ struct AudioConvert : ModuleS {
       return;
 
     /*push zeroes to post data until the next m_dstLen boundary*/
-    while(doConvert(m_dstLen - m_outLen, nullptr, 0)) {}
+    while(doConvert(m_dstLen - m_outLen, nullptr, 0)) { }
     doConvert(0, nullptr, 0);
   }
 

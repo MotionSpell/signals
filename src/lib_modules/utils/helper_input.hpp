@@ -5,7 +5,7 @@ namespace Modules {
 class Input : public IInput {
   public:
   Input(IProcessor *const processor)
-      : processor(processor) {}
+      : processor(processor) { }
 
   virtual int isConnected() const override { return connections > 0; }
 

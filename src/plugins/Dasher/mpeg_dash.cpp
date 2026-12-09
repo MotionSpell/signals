@@ -96,7 +96,7 @@ struct AdaptiveStreamer : ModuleDynI {
       wasInit = true;
     }
 
-    while(schedule()) {}
+    while(schedule()) { }
 
     if(!manifestPublished) {
       for(auto repIdx : getInputs()) {
@@ -111,7 +111,7 @@ struct AdaptiveStreamer : ModuleDynI {
   }
 
   void flush() override {
-    while(schedule()) {}
+    while(schedule()) { }
     onEndOfStream();
   }
 

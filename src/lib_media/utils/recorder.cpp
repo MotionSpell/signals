@@ -7,7 +7,7 @@
 
 namespace Modules { namespace Utils {
 
-Recorder::Recorder(KHost * /*host*/) {}
+Recorder::Recorder(KHost * /*host*/) { }
 
 void Recorder::flush() { record.clear(); }
 

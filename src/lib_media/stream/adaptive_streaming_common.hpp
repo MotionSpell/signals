@@ -14,7 +14,7 @@
 namespace Modules { namespace Stream {
 
 struct Quality {
-  virtual ~Quality() {}
+  virtual ~Quality() { }
 
   std::shared_ptr<const MetadataFile> getMeta() const {
     return lastData ? safe_cast<const MetadataFile>(lastData->getMetadata()) : nullptr;
@@ -51,7 +51,7 @@ class AdaptiveStreamingCommon : public ModuleDynI {
         uint64_t segDurationInMs,
         const std::string &manifestDir,
         AdaptiveStreamingCommonFlags flags);
-  virtual ~AdaptiveStreamingCommon() {}
+  virtual ~AdaptiveStreamingCommon() { }
 
   void process() override final;
   void flush() override final;

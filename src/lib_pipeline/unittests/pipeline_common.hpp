@@ -11,7 +11,7 @@ namespace {
 
 struct Passthru : public Modules::ModuleS {
   Passthru(Modules::KHost *) { addOutput(); }
-  void processOne(Modules::Data) override {}
+  void processOne(Modules::Data) override { }
 };
 
 struct InfiniteSource : Modules::Module {
@@ -41,8 +41,8 @@ struct FakeSource : Modules::Module {
 };
 
 struct FakeSink : public Modules::ModuleS {
-  FakeSink(Modules::KHost *) {}
-  void processOne(Modules::Data) override {}
+  FakeSink(Modules::KHost *) { }
+  void processOne(Modules::Data) override { }
 };
 
 class DualInput : public Modules::Module {
@@ -99,7 +99,7 @@ class ThreadedDualInput : public Modules::Module {
     }
   }
 
-  void process() {}
+  void process() { }
 
   void flush() {
     std::unique_lock<std::mutex> lock(m_protectDone);

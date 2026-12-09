@@ -7,7 +7,7 @@
 struct Stream {
   Stream(int pid_, KHost *host)
       : pid(pid_)
-      , m_host(host) {}
+      , m_host(host) { }
   virtual ~Stream() = default;
 
   // send data for processing

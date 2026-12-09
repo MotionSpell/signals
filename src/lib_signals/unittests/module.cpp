@@ -13,7 +13,7 @@ class MemberFunctor {
   public:
   MemberFunctor(Class *object, MemberFunction function)
       : object(object)
-      , function(function) {}
+      , function(function) { }
 
   template<typename... Args>
   void operator()(Args... args) {

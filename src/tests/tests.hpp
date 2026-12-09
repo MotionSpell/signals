@@ -86,7 +86,7 @@ inline void AssertEquals(char const *file, int line, const char *caption, T cons
   try {                                                                                                                \
     expr;                                                                                                              \
     ::Tests::Fail(__FILE__, __LINE__, "Missing exception: " #expr);                                                    \
-  } catch(...) {}
+  } catch(...) { }
 
 int RegisterTest(void (*f)(), const char *testName, int type, const char *filename, int line);
 

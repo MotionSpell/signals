@@ -38,7 +38,7 @@ struct FakeTransformer : public Modules::ModuleS {
 
 unittest("pipeline: destroy while running: fast producer, slow consumer") {
   struct SlowSink : public Modules::ModuleS {
-    SlowSink(Modules::KHost *) {}
+    SlowSink(Modules::KHost *) { }
     void processOne(Modules::Data) override { std::this_thread::sleep_for(20ms); }
   };
 

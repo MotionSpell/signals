@@ -45,7 +45,7 @@ class FileSystemSink : public ModuleS {
   public:
   FileSystemSink(KHost *host, FileSystemSinkConfig cfg)
       : m_host(host)
-      , m_config(cfg) {}
+      , m_config(cfg) { }
 
   void processOne(Data data) override {
     auto meta = safe_cast<const MetadataFile>(data->getMetadata());

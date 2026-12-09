@@ -17,9 +17,9 @@ using namespace std::chrono;
 
 struct NotOwningFilePuller : IFilePuller {
   NotOwningFilePuller(IFilePuller *source)
-      : source(source) {}
+      : source(source) { }
   void wget(const char *szUrl, std::function<void(SpanC)> callback) override { source->wget(szUrl, callback); }
-  void askToExit() override {}
+  void askToExit() override { }
   IFilePuller *source;
 };
 
@@ -33,7 +33,7 @@ struct LocalFilesystem : IFilePuller, IFilePullerFactory {
 
     callback({(uint8_t *)resources[url].data(), resources[url].size()});
   }
-  void askToExit() override {}
+  void askToExit() override { }
 
   std::unique_ptr<IFilePuller> create() override { return std::make_unique<NotOwningFilePuller>(this); }
 
@@ -208,7 +208,7 @@ unittest("[DISABLED] mpeg_dash_input: only get available segments") {
 unittest("[DISABLED] mpeg_dash_input: get concurrent chunks") {
   struct BlockingSource : IFilePuller {
     BlockingSource()
-        : counter(0) {}
+        : counter(0) { }
     void wget(const char *szUrl, std::function<void(SpanC)> callback) override {
       if(counter == 0) {
         callback({(uint8_t *)MPD.data(), MPD.size()});
@@ -227,7 +227,7 @@ unittest("[DISABLED] mpeg_dash_input: get concurrent chunks") {
         requests.push_back(url);
       }
     }
-    void askToExit() override {}
+    void askToExit() override { }
     void unblock() {
       while(counter < 4)
         std::this_thread::sleep_for(1ms);
