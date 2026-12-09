@@ -51,7 +51,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:00.000 --> 00:00:01.000
+00:00:00.000 --> 00:00:01.000 position:50% line:91% size:100% align:center
 toto
 titi
 
@@ -65,7 +65,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:01.000 --> 00:00:02.000
+00:00:01.000 --> 00:00:02.000 position:50% line:91% size:100% align:center
 toto
 titi
 
@@ -119,10 +119,10 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:00.000 --> 00:00:00.500
+00:00:00.000 --> 00:00:00.500 position:50% line:91% size:100% align:center
 toto1
 
-00:00:00.500 --> 00:00:00.750
+00:00:00.500 --> 00:00:00.750 position:50% line:91% size:100% align:center
 toto2.1
 toto2.2
 
@@ -152,7 +152,61 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:02.000 --> 00:00:03.000
+00:00:02.000 --> 00:00:03.000 position:50% line:91% size:100% align:center
+
+)|"};
+
+  ASSERT_EQUALS(expectedTimes, webvttAnalyzer->times);
+  ASSERT_EQUALS(expectedWebVTT, webvttAnalyzer->webvtt);
+}
+
+unittest("webvtt_encoder: more styling") {
+  SubtitleEncoderConfig cfg;
+  cfg.isWebVTT = true;
+  cfg.splitDurationInMs = 1000;
+  cfg.maxDelayBeforeEmptyInMs = 2000;
+  cfg.timingPolicy = SubtitleEncoderConfig::RelativeToMedia;
+  auto m = loadModule("SubtitleEncoder", &NullHost, &cfg);
+
+  Page page{0, IClock::Rate * 2,
+        std::vector<Page::Line>(
+              {{"toto", {.originOri = "20% 30%", .extentOri = "60% 40%"}, {.fontSize = "150%", .textAlign = "left"}}})};
+  auto data = std::make_shared<DataSubtitle>(0);
+  auto const time = page.showTimestamp + IClock::Rate * 4;
+  data->set(DecodingTime{time});
+  data->set(PresentationTime{time});
+  data->page = page;
+
+  auto webvttAnalyzer = createModule<OutStub>();
+  ConnectOutputToInput(m->getOutput(0), webvttAnalyzer->getInput(0));
+
+  m->getInput(0)->push(data);
+
+  std::vector<int64_t> expectedTimes = {0, timescaleToClock(cfg.splitDurationInMs, 1000)};
+  std::vector<std::string> expectedWebVTT = {R"|(WEBVTT
+X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:0
+
+STYLE
+::cue {
+  color: #ffffff;
+  background-color: #000000c2;
+}
+
+00:00:00.000 --> 00:00:01.000 position:30% line:20% size:150% align:left
+toto
+
+)|",
+        R"|(WEBVTT
+X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:0
+
+STYLE
+::cue {
+  color: #ffffff;
+  background-color: #000000c2;
+}
+
+00:00:01.000 --> 00:00:02.000 position:30% line:20% size:150% align:left
+toto
 
 )|"};
 
