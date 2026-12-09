@@ -319,7 +319,7 @@ struct Rectifier : ModuleDynI {
 
       auto &input = inputs[i];
 
-      if(!input->getMetadata()) // Romain: huh
+      if(!input->getMetadata()) // TODO: check
         continue;
 
       if(!outputs[i]->getMetadata())
