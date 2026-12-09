@@ -220,7 +220,7 @@ unittest("ttml_decoder: ebu-tt-live (BasicDE) styling") {
             </ebuttm:documentMetadata>
         </tt:metadata>
         <tt:styling>
-            <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana, Arial, Tiresias" tts:fontSize="160%"
+            <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana, Arial, Tiresias" tts:fontSize="150%"
                 tts:lineHeight="125%" />
             <tt:style xml:id="textWhite" tts:color="#ffffff" tts:backgroundColor="#000000c2" />
             <tt:style xml:id="textRed" tts:color="#ff0000" tts:backgroundColor="#000000c2" />
@@ -249,9 +249,9 @@ unittest("ttml_decoder: ebu-tt-live (BasicDE) styling") {
   auto dec = loadModule("TTMLDecoder", &NullHost, &cfg);
   int received = 0;
   Page expected = {0, 30 * IClock::Rate,
-        {{"A white sentence", {26, 22}, {"#ffffff", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}},
+        {{"A white sentence", {26, 22}, {"#ffffff", "#000000c2", false, "Verdana, Arial, Tiresias", "150%", "125%"}},
               {"in a two row subtitle", {27, 22},
-                    {"#ff0000", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}}},
+                    {"#ff0000", "#000000c2", false, "Verdana, Arial, Tiresias", "150%", "125%"}}},
         50, 30};
   ConnectOutput(dec->getOutput(0), [&](Data data) {
     auto &pageReceived = safe_cast<const DataSubtitle>(data)->page;

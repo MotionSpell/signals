@@ -264,14 +264,25 @@ class SubtitleEncoder : public ModuleS {
              << currentPages.front().numRows << "\" >\n";
       ttml << "  <head>\n";
       ttml << "    <styling>\n";
-      ttml << "      <style xml:id=\"defaultStyle\" tts:fontFamily=\"Verdana, Arial, Tiresias\" tts:fontSize=\"160%\" "
-              "tts:lineHeight=\"125%\" />\n";
+
+      auto const defaultFontSize = "160%";
+      auto const defaultLineHeight = "125%";
+      auto const defaultFontFamily = "Verdana, Arial, Tiresias";
+      ttml << "      <style xml:id=\"defaultStyle\" tts:fontFamily=\"" << defaultFontFamily << "\" tts:fontSize=\""
+           << defaultFontSize << "\" tts:lineHeight=\"" << defaultLineHeight << "\" />\n";
       for(auto &page : currentPages) {
         pageToRegionId[&page] = 0;
         int textIdx = 0;
         for(auto &line : page.lines) {
           ttml << "      <style xml:id=\"text_" << textIdx++ << "\" tts:color=\"" << line.style.color
-               << "\" tts:backgroundColor=\"" << line.style.bgColor << "\" />\n";
+               << "\" tts:backgroundColor=\"" << line.style.bgColor;
+          if(line.style.fontFamily != defaultFontFamily)
+            ttml << "\" tts:fontFamily=\"" << line.style.fontFamily;
+          if(line.style.fontSize != defaultFontSize)
+            ttml << "\" tts:fontSize=\"" << line.style.fontSize;
+          if(line.style.lineHeight != defaultLineHeight)
+            ttml << "\" tts:lineHeight=\"" << line.style.lineHeight;
+          ttml << "\" />\n";
         }
         ttml << "      <style xml:id=\"textCenter\" tts:textAlign=\"center\" />\n";
       }
@@ -361,9 +372,9 @@ class SubtitleEncoder : public ModuleS {
           if(line.region.row == page.numRows - 1)
             continue; // last line: let default formatting
 
-          const int origin = 5; // FIXME: assume a margin of 5% with an extent of 90%
-          vtt << " position:50" // FIXME: assume centered
-              << "% line:" << origin + line.region.row * (100 - 2 * origin) / page.numRows
+          const int originX = 50;
+          const int originY = 5;
+          vtt << " position:" << originX << "% line:" << originY + line.region.row * (100 - 2 * originY) / page.numRows
               << "% size:" << line.style.fontSize << " align:" << line.style.textAlign;
           break;
         }

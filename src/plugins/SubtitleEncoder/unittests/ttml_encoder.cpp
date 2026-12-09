@@ -354,9 +354,9 @@ unittest("ttml_encoder: BasicDE styling") {
   auto m = loadModule("SubtitleEncoder", &NullHost, &cfg);
 
   Page page = {0, 30 * IClock::Rate,
-        {{"A white sentence", {23, 0}, {"#ffffff", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}},
+        {{"A white sentence", {23, 0}, {"#ffffff", "#000000c2", false, "Verdana, Arial, Tiresias", "150%", "125%"}},
               {"in a two row subtitle", {},
-                    {"#ff0000", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}}},
+                    {"#ff0000", "#000000c2", false, "Verdana, Arial, Tiresias", "150%", "125%"}}},
         50, 30};
 
   auto makeData = [](Page &page, int64_t time) {
@@ -380,8 +380,8 @@ unittest("ttml_encoder: BasicDE styling") {
   <head>
     <styling>
       <style xml:id="defaultStyle" tts:fontFamily="Verdana, Arial, Tiresias" tts:fontSize="160%" tts:lineHeight="125%" />
-      <style xml:id="text_0" tts:color="#ffffff" tts:backgroundColor="#000000c2" />
-      <style xml:id="text_1" tts:color="#ff0000" tts:backgroundColor="#000000c2" />
+      <style xml:id="text_0" tts:color="#ffffff" tts:backgroundColor="#000000c2" tts:fontSize="150%" />
+      <style xml:id="text_1" tts:color="#ff0000" tts:backgroundColor="#000000c2" tts:fontSize="150%" />
       <style xml:id="textCenter" tts:textAlign="center" />
     </styling>
     <layout>
@@ -415,9 +415,9 @@ unittest("ttml_encoder: WDR styling") {
 
   Page page = {0, 20 * IClock::Rate,
         {{"Großeinsätzen, in zwei Fällen schwamm", {17, 5, "10% 60%", "80% 30%", 0, 0, 0, 0, "before"},
-               {"#00FFFF", "#000000c2", false, "Verdana,Arial,Tiresias", "160%", "125%"}},
+               {"#00FFFF", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}},
               {"Männer in der Fahrrinne. Beide kamen aus", {18, 5},
-                    {"#00FFFF", "#000000c2", false, "Verdana,Arial,Tiresias", "160%", "125%"}}},
+                    {"#00FFFF", "#000000c2", false, "Verdana, Arial, Tiresias", "160%", "125%"}}},
         50, 30};
 
   auto makeData = [](Page &page, int64_t time) {
