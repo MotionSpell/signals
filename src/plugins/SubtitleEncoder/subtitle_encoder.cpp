@@ -369,11 +369,11 @@ class SubtitleEncoder : public ModuleS {
         vtt << timecodeShow << " --> " << timecodeHide;
         // ... and positioning
         for(auto &line : page.lines) {
-          auto parsePercentCoord = [&](const std::string &input, int &y, int &x) {
+          auto parsePercentCoord = [&](const std::string &input, double &y, double &x) {
             std::stringstream ss(input);
             char p1, p2;
             // attempt to read: integer, char, integer, char
-            if(ss >> y >> p1 >> x >> p2) {
+            if(ss >> x >> p1 >> y >> p2) {
               // verify that the characters read were actually '%'
               const bool ret = (p1 == '%' && p2 == '%');
               if(ret)
@@ -384,7 +384,8 @@ class SubtitleEncoder : public ModuleS {
           };
 
           // FIXME: we don't handle textAlign="right", neither do we support displayAlign!=before.
-          int originX, originY, extentX, extentY, posX = 50, posY = 5;
+          double originX = 50, originY = 5, extentX = 90, extentY = 90;
+          int posX = 50, posY = 5;
           bool parsed = parsePercentCoord(line.region.originOri, originY, originX) &&
                 parsePercentCoord(line.region.extentOri, extentY, extentX);
           if(parsed) {
@@ -393,13 +394,13 @@ class SubtitleEncoder : public ModuleS {
               posX += extentX / 2;
             posY = originY;
             if(line.style.textAlign == "center")
-              posY += extentY / 2;
+              posY += extentY / 2; // TODO: we write in the vertical middle of the rendering box
           } else {
             posY += line.region.row * (100 - 2 * posY) / page.numRows;
           }
 
-          vtt << " position:" << posX << "% line:" << posY << "% size:" << line.style.fontSize
-              << " align:" << line.style.textAlign;
+          vtt << " position:" << posX << "% line:" << posY << "% size:" << extentX
+              << "% align:" << line.style.textAlign;
           break;
         }
         vtt << "\n";

@@ -51,7 +51,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:00.000 --> 00:00:01.000 position:50% line:91% size:100% align:center
+00:00:00.000 --> 00:00:01.000 position:50% line:91% size:90% align:center
 toto
 titi
 
@@ -65,7 +65,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:01.000 --> 00:00:02.000 position:50% line:91% size:100% align:center
+00:00:01.000 --> 00:00:02.000 position:50% line:91% size:90% align:center
 toto
 titi
 
@@ -119,14 +119,14 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:00.000 --> 00:00:00.500 position:50% line:91% size:100% align:center
+00:00:00.000 --> 00:00:00.500 position:50% line:91% size:90% align:center
 toto1
 
-00:00:00.500 --> 00:00:00.750 position:50% line:91% size:100% align:center
+00:00:00.500 --> 00:00:00.750 position:50% line:91% size:90% align:center
 toto2.1
 toto2.2
 
-00:00:00.750 --> 00:00:01.000 position:50% line:48% size:100% align:center
+00:00:00.750 --> 00:00:01.000 position:50% line:48% size:90% align:center
 toto3
 
 )|",
@@ -139,7 +139,7 @@ STYLE
   background-color: #000000;
 }
 
-00:00:01.000 --> 00:00:01.250 position:50% line:48% size:100% align:center
+00:00:01.000 --> 00:00:01.250 position:50% line:48% size:90% align:center
 toto3
 
 )|",
@@ -152,7 +152,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:02.000 --> 00:00:03.000 position:50% line:91% size:100% align:center
+00:00:02.000 --> 00:00:03.000 position:50% line:91% size:90% align:center
 
 )|"};
 
@@ -192,7 +192,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:00.000 --> 00:00:01.000 position:30% line:20% size:150% align:left
+00:00:00.000 --> 00:00:01.000 position:20% line:30% size:60% align:left
 toto
 
 )|",
@@ -205,7 +205,7 @@ STYLE
   background-color: #000000c2;
 }
 
-00:00:01.000 --> 00:00:02.000 position:30% line:20% size:150% align:left
+00:00:01.000 --> 00:00:02.000 position:20% line:30% size:60% align:left
 toto
 
 )|"};

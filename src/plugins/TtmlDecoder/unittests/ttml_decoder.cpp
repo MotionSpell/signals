@@ -8,6 +8,17 @@
 
 using namespace Modules;
 
+namespace {
+struct OutStub : ModuleS {
+  std::vector<int64_t> times;
+  std::vector<std::string> webvtt;
+  void processOne(Data data) override {
+    webvtt.push_back(std::string((char *)data->data().ptr, data->data().len));
+    times.push_back(data->get<PresentationTime>().time);
+  }
+};
+}
+
 // allows ASSERT_EQUALS on Page
 static std::ostream &operator<<(std::ostream &o, const Page &p) {
   o << p.toString();
@@ -495,6 +506,92 @@ unittest("ttml_decoder: ebu-tt-live (BasicDE) from WDR with top subtitle") {
   pkt->set(PresentationTime{1789});
   dec->getInput(0)->push(pkt);
 
+  ASSERT_EQUALS(1, received);
+}
+
+unittest("ttml_decoder: ebu-tt-live WDR for HLS positioning") {
+  std::string ttml = R"|(<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter"
+    xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ebuttm="urn:ebu:tt:metadata"
+    xmlns:ebuttp="urn:ebu:tt:parameters" xmlns:ebutts="urn:ebu:tt:style" xml:lang="de" ttp:cellResolution="50 30"
+    ttp:timeBase="clock" ttp:clockMode="local" ebuttp:sequenceIdentifier="ebu-tt"
+    ebuttp:sequenceNumber="1.796918119569e+12">
+    <tt:head>
+        <tt:styling>
+            <tt:style xml:id="defaultStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="160%"
+                tts:lineHeight="125%" />
+            <tt:style xml:id="weihnachtswunderStyle" tts:fontFamily="Verdana,Arial,Tiresias" tts:fontSize="85%"
+                tts:lineHeight="125%" />
+            <tt:style xml:id="textWhite" tts:color="#FFFFFF" tts:backgroundColor="#000000c2" />
+            <tt:style xml:id="alignCenter" tts:textAlign="center" />
+        </tt:styling>
+        <tt:layout>
+            <tt:region xml:id="weihnachtswunder" tts:origin="2% 47.5%" tts:extent="65% 33.5%"
+                tts:displayAlign="after" />
+        </tt:layout>
+    </tt:head>
+    <tt:body dur="00:00:20.000">
+        <tt:div style="weihnachtswunderStyle">
+            <tt:p xml:id="sub1" style="alignCenter" region="weihnachtswunder">
+                <tt:span style="textWhite">Aktuell noch keine Untertitel verfügbar.</tt:span>
+                <tt:br />
+                <tt:span style="textWhite">Ab 12.12.2026 10:00 Uhr gibt es Untertitel.</tt:span>
+            </tt:p>
+        </tt:div>
+    </tt:body>
+</tt:tt>)|";
+
+  TtmlDecoderConfig cfg;
+  auto zc = std::make_shared<ZeroClock>();
+  cfg.clock = zc;
+  auto dec = loadModule("TTMLDecoder", &NullHost, &cfg);
+  int received = 0;
+
+  // still check the intermediate step before WebVTT
+  Page expected = {0, 20 * IClock::Rate,
+        {{"Aktuell noch keine Untertitel verfügbar.", {23, 16},
+               {"#FFFFFF", "#000000c2", false, "Verdana,Arial,Tiresias", "85%", "125%", "center"}},
+              {"Ab 12.12.2026 10:00 Uhr gibt es Untertitel.", {24, 16},
+                    {"#FFFFFF", "#000000c2", false, "Verdana,Arial,Tiresias", "85%", "125%", "center"}}},
+        50, 30};
+  ConnectOutput(dec->getOutput(0), [&](Data data) {
+    auto &pageReceived = safe_cast<const DataSubtitle>(data)->page;
+    ASSERT_EQUALS(expected, pageReceived);
+    received++;
+  });
+
+  SubtitleEncoderConfig encCfg;
+  encCfg.isWebVTT = true;
+  encCfg.splitDurationInMs = 20000;
+  encCfg.maxDelayBeforeEmptyInMs = 0;
+  encCfg.timingPolicy = SubtitleEncoderConfig::RelativeToMedia;
+  auto enc = loadModule("SubtitleEncoder", &NullHost, &encCfg);
+  ConnectOutputToInput(dec->getOutput(0), enc->getInput(0));
+
+  auto webvttAnalyzer = createModule<OutStub>();
+  ConnectOutputToInput(enc->getOutput(0), webvttAnalyzer->getInput(0));
+
+  auto pkt = std::make_shared<DataRaw>(ttml.size());
+  memcpy(pkt->buffer->data().ptr, ttml.data(), ttml.size());
+  pkt->set(PresentationTime{2 * 20 /*splitDurationInMs*/ * IClock::Rate});
+  dec->getInput(0)->push(pkt);
+  enc->getInput(0)->push(pkt); // dummy, will be discarded except for timing purposes
+
+  std::vector<std::string> expectedWebVTT = {R"|(WEBVTT
+X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:0
+
+STYLE
+::cue {
+  color: #FFFFFF;
+  background-color: #000000c2;
+}
+
+00:00:00.000 --> 00:00:20.000 position:34% line:63% size:65% align:center
+Aktuell noch keine Untertitel verfügbar.
+Ab 12.12.2026 10:00 Uhr gibt es Untertitel.
+
+)|"};
+
+  ASSERT_EQUALS(expectedWebVTT, webvttAnalyzer->webvtt);
   ASSERT_EQUALS(1, received);
 }
 
